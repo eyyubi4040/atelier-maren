@@ -185,7 +185,7 @@ export function GlobalDrawers() {
     const text = encodeURIComponent(
       `Merhaba Atelier Maren,\nAşağıdaki seçkim için özel ölçü ve teslimat bilgisi alabilir miyim?\n\n${summary}`
     );
-    return `https://wa.me/902122914242?text=${text}`;
+    return `https://wa.me/902120000000?text=${text}`;
   }
 
   return (

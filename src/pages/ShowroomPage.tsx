@@ -87,7 +87,9 @@ export function ShowroomPage() {
                   Direkt Mimar Hattı
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-[#57534E]">
-                  +90 (212) 291 42 42
+                  <a href="tel:+902120000000" className="hover:text-[#1C1917] transition">
+                    +90 (212) 000 00 00
+                  </a>
                   <br />
                   atelier@ateliermaren.com
                 </p>
