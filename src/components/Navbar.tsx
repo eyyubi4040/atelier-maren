@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Bookmark, Calendar, ArrowUpRight } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext";
+import { BrandLogo } from "./BrandLogo";
 
 const NAV_LINKS = [
   { to: "/koleksiyonlar", label: "Koleksiyonlar" },
@@ -41,18 +42,13 @@ export function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-[1360px] items-center justify-between px-4 sm:px-8">
-          {/* Brand Wordmark */}
+          {/* Brand Logo */}
           <Link
             to="/"
-            className="group flex items-baseline gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9A6B4C] rounded-sm"
+            className="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9A6B4C] rounded-lg"
             aria-label="Atelier Maren Ana Sayfa"
           >
-            <span className="font-editorial text-2xl sm:text-[26px] font-medium tracking-[0.06em] text-[#1C1917]">
-              ATELIER MAREN
-            </span>
-            <span className="hidden lg:inline-block text-[10px] font-medium uppercase tracking-[0.22em] text-[#57534E]">
-              İstanbul
-            </span>
+            <BrandLogo variant="dark" size="md" />
           </Link>
 
           {/* Desktop Navigation */}

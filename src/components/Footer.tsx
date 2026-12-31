@@ -2,6 +2,7 @@ import { useState, FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, Phone, Clock, CheckCircle2 } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   const { setAppointmentOpen, openBespokeDrawer } = useAtelier();
@@ -33,12 +34,13 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-6">
             <div>
-              <p className="font-editorial text-3xl tracking-[0.06em] text-[#F6F4F0]">
-                ATELIER MAREN
-              </p>
-              <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-[#C8B9A6]">
-                Zamansız Mimari Mobilya
-              </p>
+              <Link
+                to="/"
+                className="inline-flex focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89D7C] rounded-lg"
+                aria-label="Atelier Maren Ana Sayfa"
+              >
+                <BrandLogo variant="light" size="lg" />
+              </Link>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-[#D6CFC3]">
               Doğal masif ahşap, honlanmış Denizli traverteni ve Belçika ketenini zamansız
