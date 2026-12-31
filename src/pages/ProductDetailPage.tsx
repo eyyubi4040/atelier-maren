@@ -10,6 +10,7 @@ import {
   Truck,
   Calendar,
   Sparkles,
+  Camera,
 } from "lucide-react";
 import { PRODUCTS, formatPrice } from "../data/catalog";
 import { useAtelier } from "../context/AtelierContext";
@@ -20,7 +21,7 @@ export function ProductDetailPage() {
   const product = PRODUCTS.find((p) => p.slug === slug) ?? PRODUCTS[0];
   const [selectedSwatchIdx, setSelectedSwatchIdx] = useState(0);
   const [activeTab, setActiveTab] = useState<"materials" | "care">("materials");
-  const { addSelection, openBespokeDrawer, setAppointmentOpen } = useAtelier();
+  const { addSelection, openBespokeDrawer, setAppointmentOpen, openARStudio } = useAtelier();
 
   useEffect(() => {
     setSelectedSwatchIdx(0);
@@ -57,7 +58,7 @@ export function ProductDetailPage() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Sticky Gallery */}
           <div className="lg:col-span-7 lg:sticky lg:top-24 space-y-4">
-            <div className="overflow-hidden rounded-[26px] border border-[#1C1917]/10 bg-[#ECE8E1] aspect-[4/3] shadow-sm">
+            <div className="relative overflow-hidden rounded-[26px] border border-[#1C1917]/10 bg-[#ECE8E1] aspect-[4/3] shadow-sm">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeSwatch.id}
@@ -71,6 +72,18 @@ export function ProductDetailPage() {
                   className="h-full w-full object-cover"
                 />
               </AnimatePresence>
+
+              {/* Floating Live Camera AR Launch Pill */}
+              <motion.button
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                type="button"
+                onClick={() => openARStudio(product.id, selectedSwatchIdx)}
+                className="absolute bottom-4 right-4 inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-[#1C1917]/85 px-4 text-xs font-medium text-[#F6F4F0] shadow-lg backdrop-blur-md transition hover:bg-[#9A6B4C] cursor-pointer"
+              >
+                <Camera className="h-4 w-4 text-[#E0B38E]" />
+                <span>Odamda Gör (3D AR)</span>
+              </motion.button>
             </div>
 
             {/* Technical Dimension Blueprint Card */}
@@ -219,6 +232,17 @@ export function ProductDetailPage() {
                 className="flex h-13 w-full items-center justify-center rounded-full bg-[#1C1917] text-sm font-medium text-[#F6F4F0] shadow-md transition hover:bg-[#9A6B4C] cursor-pointer"
               >
                 Seçkime Ekle • {formatPrice(finalPrice)}
+              </motion.button>
+
+              <motion.button
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                type="button"
+                onClick={() => openARStudio(product.id, selectedSwatchIdx)}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#9A6B4C]/45 bg-[#9A6B4C]/10 text-sm font-semibold text-[#7D5439] transition hover:bg-[#9A6B4C] hover:text-white cursor-pointer"
+              >
+                <Camera className="h-4 w-4" />
+                <span>Kamerayla Odamda Gör (Gerçek Ölçek 3D)</span>
               </motion.button>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">

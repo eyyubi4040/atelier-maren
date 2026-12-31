@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Plus, ArrowUpRight } from "lucide-react";
+import { Plus, ArrowUpRight, Camera } from "lucide-react";
 import { Product, formatPrice } from "../data/catalog";
 import { useAtelier } from "../context/AtelierContext";
 
@@ -12,7 +12,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const [swatchIndex, setSwatchIndex] = useState(0);
-  const { addSelection } = useAtelier();
+  const { addSelection, openARStudio } = useAtelier();
   const activeSwatch = product.swatches[swatchIndex] ?? product.swatches[0];
   const price = product.price + (activeSwatch.priceDelta ?? 0);
 
@@ -49,6 +49,19 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             </span>
           )}
         </div>
+
+        {/* Quick AR Room Preview Button */}
+        <motion.button
+          whileTap={{ scale: 0.94 }}
+          type="button"
+          onClick={() => openARStudio(product.id, swatchIndex)}
+          title="Kamerayla Odamda Gör (3D AR)"
+          aria-label={`${product.name} kamerayla odamda gör`}
+          className="absolute right-3.5 top-3.5 inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 bg-[#1C1917]/75 px-3 text-[11px] font-medium text-[#F6F4F0] backdrop-blur-md transition hover:bg-[#9A6B4C] cursor-pointer"
+        >
+          <Camera className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Odamda Gör</span>
+        </motion.button>
 
         {/* Quick Add Button */}
         <motion.button

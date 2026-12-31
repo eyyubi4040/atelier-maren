@@ -11,6 +11,7 @@ import {
   ChevronDown,
   MapPin,
   Sparkles,
+  Camera,
 } from "lucide-react";
 import { CATEGORIES, FAQS, MEDIA, PRODUCTS, PROJECTS } from "../data/catalog";
 import { ShopTheRoom } from "../components/ShopTheRoom";
@@ -42,7 +43,7 @@ const TRUST_PILLARS = [
 ];
 
 export function HomePage() {
-  const { setAppointmentOpen, openBespokeDrawer } = useAtelier();
+  const { setAppointmentOpen, openBespokeDrawer, openARStudio } = useAtelier();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 4);
 
@@ -222,6 +223,87 @@ export function HomePage() {
 
       {/* 5. TACTILE SWATCH STUDIO */}
       <TactileSwatchStudio />
+
+      {/* 5.5 MOBILE CAMERA 3D AR ROOM PREVIEW STUDIO CALLOUT */}
+      <section className="py-16 lg:py-20 bg-[#1C1917] text-[#F6F4F0] relative overflow-hidden">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#9A6B4C]/20 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#3F4A3C]/25 blur-3xl" />
+
+        <div className="relative mx-auto max-w-[1360px] px-4 sm:px-8">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C89D7C]/35 bg-[#C89D7C]/12 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E0B38E]">
+                <Camera className="h-3.5 w-3.5" />
+                <span>Canlı Kamera • 3D Mekân Önizleme</span>
+              </div>
+
+              <h2 className="font-editorial text-4xl font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl">
+                Telefonunuzu Odanızın Köşesine Tutun,{" "}
+                <em className="italic font-normal text-[#C89D7C]">Canlı Görün</em>
+              </h2>
+
+              <p className="max-w-xl text-sm leading-relaxed text-[#D6CFC3] sm:text-base">
+                Uygulama indirmeden doğrudan mobil kameranızla seçtiğiniz kanepe, berjer veya
+                traverten sehpayı salonunuzun gerçek köşesine yerleştirin. İki parmakla 360°
+                döndürün, kumaş dokularını anında değiştirin ve fotoğrafını kaydedin.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <motion.button
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  type="button"
+                  onClick={() => openARStudio("sora-sofa", 0)}
+                  className="inline-flex h-13 items-center gap-2.5 rounded-full bg-[#9A6B4C] px-7 text-sm font-medium text-white shadow-lg shadow-[#9A6B4C]/25 transition hover:bg-[#B27E5B] cursor-pointer"
+                >
+                  <Camera className="h-4 w-4" />
+                  <span>Kamerayı Aç & Odamda Dene</span>
+                </motion.button>
+
+                <span className="text-xs text-[#A8A29E]">
+                  iOS & Android tarayıcı uyumlu • Oda fotoğrafı yükleme destekli
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-[26px] border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C89D7C]">
+                  Hızlı 3D AR Seçimi
+                </p>
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  {PRODUCTS.slice(0, 4).map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => openARStudio(item.id, 0)}
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] text-left transition hover:border-[#C89D7C]/60 hover:bg-white/[0.09] cursor-pointer"
+                    >
+                      <div className="relative aspect-[4/3] w-full overflow-hidden">
+                        <img
+                          src={item.swatches[0].image}
+                          alt={item.name}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <span className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1C1917]/80 text-[#E0B38E] backdrop-blur-md">
+                          <Camera className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+                      <div className="p-3">
+                        <p className="truncate text-xs font-medium text-[#F6F4F0]">{item.name}</p>
+                        <p className="mt-0.5 text-[10px] text-[#A8A29E]">
+                          {item.dimensions.width}×{item.dimensions.depth} cm
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* 6. SIGNATURE CURATED PIECES */}
       <section className="py-20 lg:py-28 bg-[#ECE8E1]/45 border-t border-[#1C1917]/8">

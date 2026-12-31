@@ -18,6 +18,11 @@ export interface BespokePrefill {
   dimensions?: string;
 }
 
+export interface ARStudioTarget {
+  productId: string;
+  swatchIndex?: number;
+}
+
 interface AtelierContextValue {
   selections: SelectionItem[];
   addSelection: (item: Omit<SelectionItem, "qty" | "key">) => void;
@@ -32,6 +37,9 @@ interface AtelierContextValue {
   openBespokeDrawer: (prefill?: BespokePrefill) => void;
   closeBespokeDrawer: () => void;
   isBespokeOpen: boolean;
+  arTarget: ARStudioTarget | null;
+  openARStudio: (productId?: string, swatchIndex?: number) => void;
+  closeARStudio: () => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
 }
@@ -54,6 +62,7 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
   const [isAppointmentOpen, setAppointmentOpen] = useState(false);
   const [isBespokeOpen, setBespokeOpen] = useState(false);
   const [bespokePrefill, setBespokePrefill] = useState<BespokePrefill | null>(null);
+  const [arTarget, setArTarget] = useState<ARStudioTarget | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -112,6 +121,14 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
     setBespokeOpen(false);
   }, []);
 
+  const openARStudio = useCallback((productId = "sora-sofa", swatchIndex = 0) => {
+    setArTarget({ productId, swatchIndex });
+  }, []);
+
+  const closeARStudio = useCallback(() => {
+    setArTarget(null);
+  }, []);
+
   return (
     <AtelierContext.Provider
       value={{
@@ -128,6 +145,9 @@ export function AtelierProvider({ children }: { children: React.ReactNode }) {
         openBespokeDrawer,
         closeBespokeDrawer,
         isBespokeOpen,
+        arTarget,
+        openARStudio,
+        closeARStudio,
         toastMessage,
         showToast,
       }}

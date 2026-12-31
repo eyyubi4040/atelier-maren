@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Bookmark, Calendar, ArrowUpRight } from "lucide-react";
+import { Menu, X, Bookmark, Calendar, ArrowUpRight, Camera } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext";
 import { BrandLogo } from "./BrandLogo";
 
@@ -17,7 +17,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-  const { selections, setSelectionOpen, setAppointmentOpen } = useAtelier();
+  const { selections, setSelectionOpen, setAppointmentOpen, openARStudio } = useAtelier();
 
   const totalCount = selections.reduce((acc, item) => acc + item.qty, 0);
 
@@ -82,7 +82,19 @@ export function Navbar() {
           </nav>
 
           {/* Action Controls */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <motion.button
+              whileTap={{ scale: 0.97 }}
+              type="button"
+              onClick={() => openARStudio("sora-sofa", 0)}
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#9A6B4C]/35 bg-[#9A6B4C]/10 px-3 sm:px-3.5 text-xs font-medium text-[#7D5439] transition hover:bg-[#9A6B4C] hover:text-white cursor-pointer"
+              aria-label="Kamerayla Odamda Gör (3D AR)"
+            >
+              <Camera className="h-3.5 w-3.5" strokeWidth={1.9} />
+              <span className="hidden xl:inline">Odamda Gör</span>
+              <span className="sm:hidden text-[11px] font-semibold">AR</span>
+            </motion.button>
+
             <motion.button
               whileTap={{ scale: 0.97 }}
               onClick={() => setSelectionOpen(true)}
@@ -149,6 +161,17 @@ export function Navbar() {
             </nav>
 
             <div className="mt-5 pt-5 border-t border-[#1C1917]/10 flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openARStudio("sora-sofa", 0);
+                }}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#9A6B4C]/40 bg-[#9A6B4C]/12 text-sm font-semibold text-[#7D5439]"
+              >
+                <Camera className="h-4 w-4" />
+                <span>Kamerayla Odamda Gör (3D AR)</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
