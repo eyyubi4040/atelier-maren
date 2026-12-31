@@ -84,22 +84,22 @@ interface BrandLogoProps {
 
 const SIZE_CONFIG = {
   sm: {
-    mark: "h-9 w-9",
-    gap: "gap-2.5",
-    wordmark: "text-[20px] sm:text-[22px] tracking-[0.1em]",
-    tagline: "text-[8.5px] sm:text-[9px] tracking-[0.22em] mt-0.5",
+    mark: "h-8 w-8 sm:h-9 sm:w-9",
+    gap: "gap-2 sm:gap-2.5",
+    wordmark: "text-[16px] sm:text-[22px] tracking-[0.06em] sm:tracking-[0.1em]",
+    tagline: "text-[7px] sm:text-[9px] tracking-[0.14em] sm:tracking-[0.22em] mt-0.5",
   },
   md: {
-    mark: "h-10 w-10 sm:h-11 sm:w-11",
-    gap: "gap-3",
-    wordmark: "text-[21px] sm:text-[25px] tracking-[0.1em]",
-    tagline: "text-[8.5px] sm:text-[9.5px] tracking-[0.22em] mt-0.5",
+    mark: "h-8 w-8 sm:h-10 sm:w-10 lg:h-11 lg:w-11",
+    gap: "gap-2 sm:gap-2.5 lg:gap-3",
+    wordmark: "text-[16.5px] sm:text-[21px] lg:text-[25px] tracking-[0.06em] sm:tracking-[0.09em] lg:tracking-[0.1em]",
+    tagline: "text-[7.2px] sm:text-[8.5px] lg:text-[9.5px] tracking-[0.14em] sm:tracking-[0.2em] lg:tracking-[0.22em] mt-0.5",
   },
   lg: {
-    mark: "h-12 w-12 sm:h-[52px] sm:w-[52px]",
-    gap: "gap-3.5",
-    wordmark: "text-[26px] sm:text-[30px] tracking-[0.1em]",
-    tagline: "text-[9.5px] sm:text-[10.5px] tracking-[0.23em] mt-1",
+    mark: "h-11 w-11 sm:h-[52px] sm:w-[52px]",
+    gap: "gap-3 sm:gap-3.5",
+    wordmark: "text-[23px] sm:text-[30px] tracking-[0.08em] sm:tracking-[0.1em]",
+    tagline: "text-[8.5px] sm:text-[10.5px] tracking-[0.18em] sm:tracking-[0.23em] mt-1",
   },
 } as const;
 
@@ -113,7 +113,7 @@ export function BrandLogo({
   const isLightInk = variant === "light";
 
   return (
-    <span className={`inline-flex items-center ${cfg.gap} select-none ${className}`}>
+    <span className={`inline-flex items-center shrink-0 ${cfg.gap} select-none ${className}`}>
       <motion.span
         whileHover={{ scale: 1.03, y: -1 }}
         transition={{ type: "spring", stiffness: 320, damping: 24 }}
@@ -124,7 +124,7 @@ export function BrandLogo({
 
       <span className="flex flex-col leading-none">
         <span
-          className={`font-editorial font-semibold uppercase leading-none transition-colors ${cfg.wordmark} ${
+          className={`font-editorial font-semibold uppercase leading-none whitespace-nowrap transition-colors ${cfg.wordmark} ${
             isLightInk ? "text-[#F6F4F0]" : "text-[#1C1917]"
           }`}
         >
@@ -132,7 +132,7 @@ export function BrandLogo({
         </span>
         {showTagline && (
           <span
-            className={`font-sans font-semibold uppercase leading-none ${cfg.tagline} ${
+            className={`font-sans font-semibold uppercase leading-none whitespace-nowrap ${cfg.tagline} ${
               isLightInk ? "text-[#C89D7C]" : "text-[#9A6B4C]"
             }`}
           >
